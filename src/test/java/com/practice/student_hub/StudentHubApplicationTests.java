@@ -1,10 +1,10 @@
-package com.practice.movie_management;
+package com.practice.student_hub;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class MovieManagementApplicationTests {
+class StudentHubApplicationTests {
 
 	@Test
 	void contextLoads() {

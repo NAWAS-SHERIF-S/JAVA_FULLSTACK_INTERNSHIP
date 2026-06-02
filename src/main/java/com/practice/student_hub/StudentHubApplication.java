@@ -1,13 +1,13 @@
-package com.practice.movie_management;
+package com.practice.student_hub;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class MovieManagementApplication {
+public class StudentHubApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(MovieManagementApplication.class, args);
+		SpringApplication.run(StudentHubApplication.class, args);
 	}
 
 }

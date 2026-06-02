@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.practice</groupId>
-	<artifactId>movie_management</artifactId>
+	<artifactId>student_hub</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
+	<name>student_hub</name>
 	<description/>
 	<url/>
 	<licenses>
