@@ -2,9 +2,9 @@ package com.example.demo;
 
 public class Student {
 
-    private Pen pen;
+    private WritingTool pen;
 
-    public Student(Pen pen) {
+    public Student(WritingTool pen) {
         this.pen = pen;
     }
 

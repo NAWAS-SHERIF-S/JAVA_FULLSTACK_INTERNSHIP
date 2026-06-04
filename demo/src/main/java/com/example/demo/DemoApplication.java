@@ -12,7 +12,10 @@ public class DemoApplication {
 
 		Pencil p = new Pencil();
 		Writer w = new Writer(p);
-
 		w.work();
+
+		Pen pen = new Pen();
+		Student s = new Student(pen);
+		s.study();
 	}
 }
