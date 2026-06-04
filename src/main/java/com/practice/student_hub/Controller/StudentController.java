@@ -1,9 +1,13 @@
 package com.practice.student_hub.Controller;
 
+import com.practice.student_hub.DTO.StudentDTO;
 import com.practice.student_hub.Entity.Student;
 import com.practice.student_hub.Service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -25,8 +29,8 @@ public class StudentController {
     }
 
     @PostMapping
-    public String addStudent(@RequestBody Student student) {
-        return studentService.addStudent(student);
+    public String addStudent(@Valid @RequestBody StudentDTO dto) {
+        return studentService.addStudent(dto);
     }
 
     @PutMapping("/{id}")
@@ -62,5 +66,15 @@ public class StudentController {
     @GetMapping("/name/{name}")
     public List<Student> getStudentByName(@PathVariable String name) {
         return studentService.getStudentByName(name);
+    }
+
+    @GetMapping("/sortByRollNo")
+    public List<Student> getAllStudentsByRollNo() {
+        return studentService.getAllStudentsByRollNo();
+    }
+
+    @PostMapping("/batch")
+    public String addStudents(@Valid @RequestBody List<StudentDTO> dtos) {
+        return studentService.addStudents(dtos);
     }
 }

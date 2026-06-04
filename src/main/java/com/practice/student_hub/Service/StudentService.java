@@ -1,5 +1,6 @@
 package com.practice.student_hub.Service;
 
+import com.practice.student_hub.DTO.StudentDTO;
 import com.practice.student_hub.Entity.Student;
 import com.practice.student_hub.Repository.StudentRepo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +15,17 @@ public class StudentService {
     @Autowired
     private StudentRepo studentRepository;
 
+    private Student mapToEntity(StudentDTO dto) {
+        Student student = new Student();
+        student.setName(dto.getName());
+        student.setEmail(dto.getEmail());
+        student.setAge(dto.getAge());
+        student.setCourse(dto.getCourse());
+        student.setGender(dto.getGender());
+        student.setTech(dto.getTech());
+        return student;
+    }
+
     public List<Student> getAllStudents() {
         return studentRepository.findAll();
     }
@@ -23,8 +35,8 @@ public class StudentService {
         return studentOptional.orElse(null);
     }
 
-    public String addStudent(Student student) {
-        studentRepository.save(student);
+    public String addStudent(StudentDTO dto) {
+        studentRepository.save(mapToEntity(dto));
         return "Student added successfully";
     }
 
@@ -66,5 +78,14 @@ public class StudentService {
 
     public List<Student> getStudentByName(String name) {
         return studentRepository.findByNameJpql(name);
+    }
+
+    public List<Student> getAllStudentsByRollNo() {
+        return studentRepository.findAll(org.springframework.data.domain.Sort.by("rollNo"));
+    }
+
+    public String addStudents(List<StudentDTO> dtos) {
+        dtos.forEach(dto -> studentRepository.save(mapToEntity(dto)));
+        return "Students added successfully";
     }
 }
